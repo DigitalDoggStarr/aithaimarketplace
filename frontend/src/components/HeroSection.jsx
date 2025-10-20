@@ -1,9 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Search, Sparkles } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
+import { useLanguage } from '../context/LanguageContext';
 
-const HeroSection = () => {
+const HeroSection = ({ onSearch }) => {
+  const { t } = useLanguage();
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearch = (e) => {
+    if (e.key === 'Enter' || e.type === 'click') {
+      onSearch(searchQuery);
+      // Scroll to AI Tools section
+      const toolsSection = document.getElementById('ai-tools-section');
+      if (toolsSection) {
+        toolsSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
   return (
     <section className="relative py-20 overflow-hidden">
       {/* Image Background */}

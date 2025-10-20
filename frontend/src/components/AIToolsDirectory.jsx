@@ -44,21 +44,21 @@ const AIToolsDirectory = () => {
           <TabsContent value="popular" className="mt-8">
             {/* Categories */}
             <div className="mb-8">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Most Popular Categories</h3>
+              <h3 className="text-lg font-semibold text-white mb-4">Most Popular Categories</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {categories.map((category) => (
                   <button
                     key={category.id}
                     onClick={() => setSelectedCategory(category.name)}
-                    className="p-4 bg-gray-50 hover:bg-purple-50 rounded-lg border border-gray-200 hover:border-purple-300 transition-all text-left group"
+                    className="p-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-lg border border-white/20 hover:border-white/40 transition-all text-left group"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                         <span className="text-white text-xl">🤖</span>
                       </div>
-                      <span className="text-sm font-medium text-gray-500">{category.count}</span>
+                      <span className="text-sm font-medium text-purple-200">{category.count}</span>
                     </div>
-                    <h4 className="font-medium text-gray-900 group-hover:text-purple-600 transition-colors">{category.name}</h4>
+                    <h4 className="font-medium text-white group-hover:text-purple-200 transition-colors">{category.name}</h4>
                   </button>
                 ))}
               </div>

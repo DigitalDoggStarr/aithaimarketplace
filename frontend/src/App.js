@@ -4,6 +4,9 @@ import Home from "./pages/Home";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminTools from "./pages/AdminTools";
+import AdminTutorials from "./pages/AdminTutorials";
+import AdminEducation from "./pages/AdminEducation";
+import AdminProducts from "./pages/AdminProducts";
 import { LanguageProvider } from "./context/LanguageContext";
 import { AdminProvider } from "./context/AdminContext";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -20,16 +23,11 @@ function App() {
               
               {/* Admin Routes */}
               <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin/dashboard" element={
-                <ProtectedRoute>
-                  <AdminDashboard />
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/tools" element={
-                <ProtectedRoute>
-                  <AdminTools />
-                </ProtectedRoute>
-              } />
+              <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+              <Route path="/admin/tools" element={<ProtectedRoute><AdminTools /></ProtectedRoute>} />
+              <Route path="/admin/tutorials" element={<ProtectedRoute><AdminTutorials /></ProtectedRoute>} />
+              <Route path="/admin/education" element={<ProtectedRoute><AdminEducation /></ProtectedRoute>} />
+              <Route path="/admin/products" element={<ProtectedRoute><AdminProducts /></ProtectedRoute>} />
             </Routes>
           </BrowserRouter>
         </LanguageProvider>

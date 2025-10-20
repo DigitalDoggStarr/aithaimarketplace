@@ -70,9 +70,9 @@ const Footer = () => {
               © {currentYear} AiThaiMarketPlace.xyz. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm">
-              <Link to="/privacy" className="hover:text-orange-400 transition-colors">Privacy Policy</Link>
-              <Link to="/terms" className="hover:text-orange-400 transition-colors">Terms of Service</Link>
-              <Link to="/contact" className="hover:text-orange-400 transition-colors">Contact</Link>
+              <Link to="/privacy" className="hover:text-purple-400 transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="hover:text-purple-400 transition-colors">Terms of Service</Link>
+              <Link to="/contact" className="hover:text-purple-400 transition-colors">Contact</Link>
             </div>
           </div>
         </div>

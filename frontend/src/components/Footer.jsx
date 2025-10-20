@@ -52,11 +52,11 @@ const Footer = () => {
             <h3 className="font-bold text-white mb-4">Get in Touch</h3>
             <ul className="space-y-3">
               <li className="flex items-start space-x-2">
-                <Mail className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
+                <Mail className="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">info@aithaimarketplace.xyz</span>
               </li>
               <li className="flex items-start space-x-2">
-                <MapPin className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" />
                 <span className="text-sm">Bangkok, Thailand</span>
               </li>
             </ul>

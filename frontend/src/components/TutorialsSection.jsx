@@ -24,7 +24,7 @@ const TutorialsSection = () => {
         {/* Tutorials Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {tutorials.map((tutorial) => (
-            <Card key={tutorial.id} className="overflow-hidden hover:shadow-xl transition-all group border-2 hover:border-teal-300">
+            <Card key={tutorial.id} className="overflow-hidden hover:shadow-xl transition-all group border-2 hover:border-purple-300">
               {/* Thumbnail */}
               <div className="relative aspect-video overflow-hidden bg-gray-200">
                 <img 
@@ -35,7 +35,7 @@ const TutorialsSection = () => {
                 {/* Play Button Overlay */}
                 <div className="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition-all flex items-center justify-center">
                   <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
-                    <Play className="w-8 h-8 text-teal-600 ml-1" />
+                    <Play className="w-8 h-8 text-purple-600 ml-1" />
                   </div>
                 </div>
                 {/* Duration Badge */}
@@ -49,7 +49,7 @@ const TutorialsSection = () => {
                     FREE
                   </div>
                 ) : (
-                  <div className="absolute top-3 left-3 bg-orange-500 text-white text-xs px-2 py-1 rounded font-medium flex items-center space-x-1">
+                  <div className="absolute top-3 left-3 bg-purple-500 text-white text-xs px-2 py-1 rounded font-medium flex items-center space-x-1">
                     <Lock className="w-3 h-3" />
                     <span>MEMBER</span>
                   </div>
@@ -60,7 +60,7 @@ const TutorialsSection = () => {
               <CardContent className="p-4">
                 <div className="mb-2">
                   <Badge variant="outline" className="text-xs mb-2">{tutorial.category}</Badge>
-                  <h3 className="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-teal-600 transition-colors">
+                  <h3 className="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-purple-600 transition-colors">
                     {tutorial.title}
                   </h3>
                   <p className="text-sm text-gray-600 line-clamp-2">{tutorial.description}</p>
@@ -71,7 +71,7 @@ const TutorialsSection = () => {
                     <Eye className="w-4 h-4" />
                     <span className="text-xs">{tutorial.views} views</span>
                   </div>
-                  <Button size="sm" variant="ghost" className="text-teal-600 hover:text-teal-700 hover:bg-teal-50">
+                  <Button size="sm" variant="ghost" className="text-purple-600 hover:text-purple-700 hover:bg-purple-50">
                     Watch Now
                   </Button>
                 </div>

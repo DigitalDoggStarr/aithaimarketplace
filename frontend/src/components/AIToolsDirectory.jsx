@@ -79,36 +79,76 @@ const AIToolsDirectory = ({ searchQuery }) => {
         </div>
 
         {/* Tabs for Popular / Recently Added */}
-        <Tabs defaultValue="popular" className="mb-8">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-8">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
             <TabsTrigger value="popular" className="flex items-center space-x-2">
               <TrendingUp className="w-4 h-4" />
-              <span>Popular Tools</span>
+              <span>{t('tools.popular')}</span>
             </TabsTrigger>
             <TabsTrigger value="recent" className="flex items-center space-x-2">
               <Star className="w-4 h-4" />
-              <span>Recently Added</span>
+              <span>{t('tools.recent')}</span>
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="popular" className="mt-8">
+          <TabsContent value={activeTab} className="mt-8">
+            {/* Search Results Info */}
+            {searchQuery && (
+              <div className="mb-6 text-center">
+                <p className="text-white">
+                  {filteredTools.length} results for "<span className="font-bold">{searchQuery}</span>"
+                  {selectedCategory !== 'all' && ` in ${selectedCategory}`}
+                </p>
+                {(searchQuery || selectedCategory !== 'all') && (
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={handleResetFilters}
+                    className="mt-2 text-white hover:bg-white/20"
+                  >
+                    Clear Filters
+                  </Button>
+                )}
+              </div>
+            )}
+
             {/* Categories */}
             <div className="mb-8">
-              <h3 className="text-lg font-semibold text-white mb-4">Most Popular Categories</h3>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-white">{t('tools.categories')}</h3>
+                {selectedCategory !== 'all' && (
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    onClick={() => setSelectedCategory('all')}
+                    className="text-purple-200 hover:text-white hover:bg-white/20"
+                  >
+                    Show All
+                  </Button>
+                )}
+              </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {categories.map((category) => (
                   <button
                     key={category.id}
-                    onClick={() => setSelectedCategory(category.name)}
-                    className="p-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-lg border border-white/20 hover:border-white/40 transition-all text-left group"
+                    onClick={() => handleCategoryClick(category.name)}
+                    className={`p-4 rounded-lg border-2 transition-all text-left group ${
+                      selectedCategory === category.name
+                        ? 'bg-white/30 border-white/60'
+                        : 'bg-white/10 border-white/20 hover:bg-white/20 hover:border-white/40'
+                    }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className={`w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg flex items-center justify-center transition-transform ${
+                        selectedCategory === category.name ? 'scale-110' : 'group-hover:scale-110'
+                      }`}>
                         <span className="text-white text-xl">🤖</span>
                       </div>
                       <span className="text-sm font-medium text-purple-200">{category.count}</span>
                     </div>
-                    <h4 className="font-medium text-white group-hover:text-purple-200 transition-colors">{category.name}</h4>
+                    <h4 className={`font-medium transition-colors ${
+                      selectedCategory === category.name ? 'text-white' : 'text-white group-hover:text-purple-200'
+                    }`}>{category.name}</h4>
                   </button>
                 ))}
               </div>

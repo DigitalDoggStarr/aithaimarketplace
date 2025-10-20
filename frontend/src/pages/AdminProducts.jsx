@@ -73,7 +73,8 @@ const AdminProducts = () => {
         <Card><CardContent className="p-4"><div className="relative"><Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" /><Input placeholder="Search products..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" /></div></CardContent></Card>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProducts.map((product) => (\n            <Card key={product.id}>
+          {filteredProducts.map((product) => (
+            <Card key={product.id}>
               <CardContent className="p-0">
                 <div className="relative aspect-video overflow-hidden rounded-t-lg bg-gray-200">
                   {product.image && <img src={product.image} alt={product.name} className="w-full h-full object-cover" />}

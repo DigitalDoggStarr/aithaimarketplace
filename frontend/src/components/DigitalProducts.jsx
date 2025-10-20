@@ -76,9 +76,9 @@ const DigitalProducts = () => {
         </div>
 
         {/* Info Box */}
-        <div className="mt-12 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-8 border-2 border-purple-100 text-center">
-          <p className="text-gray-600">
-            All digital products come with <span className="font-bold text-purple-600">lifetime access</span> and regular updates. 
+        <div className="mt-12 bg-white/10 backdrop-blur-sm rounded-2xl p-8 border-2 border-white/20 text-center">
+          <p className="text-purple-100">
+            All digital products come with <span className="font-bold text-white">lifetime access</span> and regular updates. 
             <span className="block mt-2">Members get exclusive discounts on all products!</span>
           </p>
         </div>

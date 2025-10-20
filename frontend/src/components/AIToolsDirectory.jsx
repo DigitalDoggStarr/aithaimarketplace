@@ -67,12 +67,12 @@ const AIToolsDirectory = () => {
             {/* Tools Grid */}
             <div className="grid md:grid-cols-2 gap-6">
               {filteredTools.map((tool) => (
-                <Card key={tool.id} className="hover:shadow-lg transition-shadow border-2 hover:border-orange-200 group">
+                <Card key={tool.id} className="hover:shadow-lg transition-shadow border-2 hover:border-purple-200 group">
                   <CardContent className="p-6">
                     <div className="flex items-start space-x-4">
                       {/* Tool Icon */}
                       <div className="flex-shrink-0">
-                        <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-gray-200 group-hover:border-orange-400 transition-colors">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-gray-200 group-hover:border-purple-400 transition-colors">
                           <img 
                             src={tool.icon} 
                             alt={tool.name} 
@@ -85,7 +85,7 @@ const AIToolsDirectory = () => {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex items-center space-x-2">
-                            <h3 className="text-lg font-bold text-gray-900 group-hover:text-orange-600 transition-colors">
+                            <h3 className="text-lg font-bold text-gray-900 group-hover:text-purple-600 transition-colors">
                               {tool.name}
                             </h3>
                             {tool.verified && (
@@ -102,7 +102,7 @@ const AIToolsDirectory = () => {
                         {/* Tags */}
                         <div className="flex flex-wrap gap-2 mb-3">
                           {tool.tags.map((tag, index) => (
-                            <Badge key={index} variant="secondary" className="text-xs bg-orange-100 text-orange-700 hover:bg-orange-200">
+                            <Badge key={index} variant="secondary" className="text-xs bg-purple-100 text-purple-700 hover:bg-purple-200">
                               #{tag}
                             </Badge>
                           ))}
@@ -118,7 +118,7 @@ const AIToolsDirectory = () => {
                             </div>
                           </div>
                           <a href={tool.link} target="_blank" rel="noopener noreferrer">
-                            <Button size="sm" className="bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white">
+                            <Button size="sm" className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white">
                               Visit Tool
                             </Button>
                           </a>

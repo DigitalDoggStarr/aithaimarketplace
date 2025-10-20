@@ -153,7 +153,7 @@ const CommunitySection = () => {
         {/* Consultancy Services CTA - Subtle */}
         <div className="mt-12 text-center">
           <p className="text-gray-500 mb-2">Looking for professional AI integration services for your business?</p>
-          <Button variant="link" className="text-orange-600 hover:text-orange-700">
+          <Button variant="link" className="text-purple-600 hover:text-purple-700">
             Explore Our AI Consultancy Services →
           </Button>
         </div>

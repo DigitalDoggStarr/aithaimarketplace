@@ -7,16 +7,16 @@ import { digitalProducts } from '../mockData';
 
 const DigitalProducts = () => {
   return (
-    <section className="py-16 bg-white">
+    <section className="py-16 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center space-x-2 bg-purple-100 px-4 py-2 rounded-full mb-4">
-            <Package className="w-4 h-4 text-purple-600" />
-            <span className="text-sm font-medium text-purple-700">Digital Products</span>
+          <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+            <Package className="w-4 h-4 text-white" />
+            <span className="text-sm font-medium text-white">Digital Products</span>
           </div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Premium AI Resources & Templates</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <h2 className="text-4xl font-bold text-white mb-4">Premium AI Resources & Templates</h2>
+          <p className="text-lg text-purple-100 max-w-2xl mx-auto">
             Access our exclusive collection of AI prompts, guides, and toolkits to accelerate your AI journey
           </p>
         </div>

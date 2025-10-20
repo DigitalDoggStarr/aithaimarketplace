@@ -43,3 +43,24 @@ async def create_tutorial(tutorial: TutorialCreate, db: AsyncIOMotorDatabase = D
     new_tutorial = Tutorial(**tutorial.dict())
     await db.tutorials.insert_one(new_tutorial.dict())
     return new_tutorial
+
+@router.put("/{tutorial_id}", response_model=Tutorial)
+async def update_tutorial(tutorial_id: str, tutorial: TutorialCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    """Update an existing tutorial"""
+    existing_tutorial = await db.tutorials.find_one({"id": tutorial_id})
+    if not existing_tutorial:
+        raise HTTPException(status_code=404, detail="Tutorial not found")
+    
+    updated_data = tutorial.dict()
+    await db.tutorials.update_one({"id": tutorial_id}, {"$set": updated_data})
+    
+    updated_tutorial = await db.tutorials.find_one({"id": tutorial_id})
+    return Tutorial(**updated_tutorial)
+
+@router.delete("/{tutorial_id}")
+async def delete_tutorial(tutorial_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+    """Delete a tutorial"""
+    result = await db.tutorials.delete_one({"id": tutorial_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Tutorial not found")
+    return {"message": "Tutorial deleted successfully"}

@@ -29,10 +29,10 @@ const Footer = () => {
           <div>
             <h3 className="font-bold text-white mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              <li><Link to="/" className="hover:text-orange-400 transition-colors">AI Tools Directory</Link></li>
-              <li><Link to="/tutorials" className="hover:text-orange-400 transition-colors">Video Tutorials</Link></li>
-              <li><Link to="/education" className="hover:text-orange-400 transition-colors">Education Centers</Link></li>
-              <li><Link to="/digital-products" className="hover:text-orange-400 transition-colors">Digital Products</Link></li>
+              <li><Link to="/" className="hover:text-purple-400 transition-colors">AI Tools Directory</Link></li>
+              <li><Link to="/tutorials" className="hover:text-purple-400 transition-colors">Video Tutorials</Link></li>
+              <li><Link to="/education" className="hover:text-purple-400 transition-colors">Education Centers</Link></li>
+              <li><Link to="/digital-products" className="hover:text-purple-400 transition-colors">Digital Products</Link></li>
             </ul>
           </div>
 

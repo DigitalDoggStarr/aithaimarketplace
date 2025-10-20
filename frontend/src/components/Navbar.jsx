@@ -12,12 +12,10 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-500 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">AI</span>
+          <Link to="/" className="flex items-center">
+            <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-green-500 rounded-xl flex items-center justify-center shadow-lg">
+              <span className="text-white font-bold text-2xl">AI</span>
             </div>
-            <span className="text-xl font-bold text-gray-900">AiThaiMarketPlace</span>
-            <span className="text-sm text-gray-500">.xyz</span>
           </Link>
 
           {/* Desktop Navigation */}

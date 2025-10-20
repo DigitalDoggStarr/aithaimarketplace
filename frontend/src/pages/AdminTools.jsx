@@ -1,24 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import AdminLayout from '../components/AdminLayout';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
 import { Plus, Edit, Trash2, Star, CheckCircle2, Search } from 'lucide-react';
-import { aiTools as initialTools } from '../mockData';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '../components/ui/dialog';
+import { toolsAPI } from '../services/api';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import { useToast } from '../hooks/use-toast';
 
 const AdminTools = () => {
-  const [tools, setTools] = useState(initialTools);
+  const [tools, setTools] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingTool, setEditingTool] = useState(null);
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -30,6 +27,26 @@ const AdminTools = () => {
     icon: '',
     link: ''
   });
+
+  useEffect(() => {
+    loadTools();
+  }, []);
+
+  const loadTools = async () => {
+    try {
+      setLoading(true);
+      const data = await toolsAPI.getAll();
+      setTools(data);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to load tools",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const filteredTools = tools.filter(tool =>
     tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -61,32 +78,70 @@ const AdminTools = () => {
     setIsDialogOpen(true);
   };
 
-  const handleDelete = (toolId) => {
-    if (window.confirm('Are you sure you want to delete this tool?')) {
-      setTools(tools.filter(t => t.id !== toolId));
+  const handleDelete = async (toolId) => {
+    if (!window.confirm('Are you sure you want to delete this tool?')) return;
+    
+    try {
+      await toolsAPI.delete(toolId);
+      toast({
+        title: "Success",
+        description: "Tool deleted successfully"
+      });
+      loadTools();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to delete tool",
+        variant: "destructive"
+      });
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const tagsArray = formData.tags.split(',').map(tag => tag.trim()).filter(tag => tag);
     
-    if (editingTool) {
-      setTools(tools.map(t => t.id === editingTool.id ? {
-        ...editingTool,
-        ...formData,
-        tags: tagsArray
-      } : t));
-    } else {
-      const newTool = {
-        id: String(tools.length + 1),
-        ...formData,
-        tags: tagsArray
-      };
-      setTools([...tools, newTool]);
+    const toolData = {
+      ...formData,
+      tags: tagsArray,
+      rating: parseFloat(formData.rating),
+      reviews: parseInt(formData.reviews)
+    };
+
+    try {
+      if (editingTool) {
+        await toolsAPI.update(editingTool.id, toolData);
+        toast({
+          title: "Success",
+          description: "Tool updated successfully"
+        });
+      } else {
+        await toolsAPI.create(toolData);
+        toast({
+          title: "Success",
+          description: "Tool created successfully"
+        });
+      }
+      setIsDialogOpen(false);
+      loadTools();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: `Failed to ${editingTool ? 'update' : 'create'} tool`,
+        variant: "destructive"
+      });
     }
-    setIsDialogOpen(false);
   };
+
+  if (loading) {
+    return (
+      <AdminLayout>
+        <div className="flex items-center justify-center h-64">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+        </div>
+      </AdminLayout>
+    );
+  }
 
   return (
     <AdminLayout>

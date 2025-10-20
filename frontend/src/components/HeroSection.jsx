@@ -13,8 +13,6 @@ const HeroSection = () => {
           alt="Hero Background"
           className="w-full h-full object-cover"
         />
-        {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/85 via-purple-800/75 to-indigo-900/85"></div>
       </div>
 
       {/* Content */}
@@ -27,7 +25,7 @@ const HeroSection = () => {
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
             Everything You Need to
             <br />
             <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-blue-300 bg-clip-text text-transparent">
@@ -36,7 +34,7 @@ const HeroSection = () => {
           </h1>
 
           {/* Subheading */}
-          <p className="text-xl text-gray-100 mb-10 max-w-3xl mx-auto">
+          <p className="text-xl text-white mb-10 max-w-3xl mx-auto drop-shadow-lg">
             Discover the best AI tools, learn through expert tutorials, and connect with Thailand's thriving AI community. Your complete resource for AI integration and digital success.
           </p>
 
@@ -57,18 +55,18 @@ const HeroSection = () => {
             <Button size="lg" className="bg-white text-purple-600 hover:bg-gray-100 px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all">
               Explore AI Tools
             </Button>
-            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-purple-600 px-8 py-6 text-lg rounded-full transition-all">
+            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-purple-600 px-8 py-6 text-lg rounded-full transition-all shadow-lg">
               Watch Tutorials
             </Button>
           </div>
 
           {/* Trust Badges */}
-          <div className="mt-16 pt-8 border-t border-white/20">
-            <p className="text-sm text-gray-300 mb-4">TRUSTED BY LEADING ORGANIZATIONS</p>
-            <div className="flex flex-wrap justify-center items-center gap-8 opacity-80">
-              <span className="text-2xl font-bold text-white">FutureSkill</span>
-              <span className="text-2xl font-bold text-white">AI Thai Gen</span>
-              <span className="text-2xl font-bold text-white">H-AI Academy</span>
+          <div className="mt-16 pt-8 border-t border-white/30">
+            <p className="text-sm text-white/80 mb-4 drop-shadow">TRUSTED BY LEADING ORGANIZATIONS</p>
+            <div className="flex flex-wrap justify-center items-center gap-8">
+              <span className="text-2xl font-bold text-white drop-shadow-lg">FutureSkill</span>
+              <span className="text-2xl font-bold text-white drop-shadow-lg">AI Thai Gen</span>
+              <span className="text-2xl font-bold text-white drop-shadow-lg">H-AI Academy</span>
             </div>
           </div>
         </div>

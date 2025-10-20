@@ -50,15 +50,15 @@ const AIToolsDirectory = () => {
                   <button
                     key={category.id}
                     onClick={() => setSelectedCategory(category.name)}
-                    className="p-4 bg-gray-50 hover:bg-orange-50 rounded-lg border border-gray-200 hover:border-orange-300 transition-all text-left group"
+                    className="p-4 bg-gray-50 hover:bg-purple-50 rounded-lg border border-gray-200 hover:border-purple-300 transition-all text-left group"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-pink-400 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                         <span className="text-white text-xl">🤖</span>
                       </div>
                       <span className="text-sm font-medium text-gray-500">{category.count}</span>
                     </div>
-                    <h4 className="font-medium text-gray-900 group-hover:text-orange-600 transition-colors">{category.name}</h4>
+                    <h4 className="font-medium text-gray-900 group-hover:text-purple-600 transition-colors">{category.name}</h4>
                   </button>
                 ))}
               </div>

@@ -76,16 +76,16 @@ const Navbar = () => {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-gray-200 bg-white">
           <div className="px-4 py-3 space-y-3">
-            <Link to="/" className="block text-gray-700 hover:text-orange-600 py-2">
+            <Link to="/" className="block text-gray-700 hover:text-purple-600 py-2">
               AI Tools
             </Link>
-            <Link to="/tutorials" className="block text-gray-700 hover:text-orange-600 py-2">
+            <Link to="/tutorials" className="block text-gray-700 hover:text-purple-600 py-2">
               Tutorials
             </Link>
-            <Link to="/resources" className="block text-gray-700 hover:text-orange-600 py-2">
+            <Link to="/resources" className="block text-gray-700 hover:text-purple-600 py-2">
               Resources
             </Link>
-            <Link to="/digital-marketing" className="block text-gray-700 hover:text-orange-600 py-2">
+            <Link to="/digital-marketing" className="block text-gray-700 hover:text-purple-600 py-2">
               Make Money
             </Link>
             <div className="pt-3 border-t border-gray-200 space-y-2">
@@ -99,7 +99,7 @@ const Navbar = () => {
                 </Button>
               </Link>
               <Link to="/signup" className="block">
-                <Button size="sm" className="w-full bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white">
+                <Button size="sm" className="w-full bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white">
                   Join Free
                 </Button>
               </Link>

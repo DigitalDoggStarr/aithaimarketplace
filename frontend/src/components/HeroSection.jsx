@@ -5,12 +5,12 @@ import { Input } from './ui/input';
 
 const HeroSection = () => {
   return (
-    <section className="relative bg-gradient-to-br from-blue-50 via-orange-50 to-pink-50 py-20">
+    <section className="relative bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           {/* Badge */}
           <div className="inline-flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-sm mb-6">
-            <Sparkles className="w-4 h-4 text-orange-500" />
+            <Sparkles className="w-4 h-4 text-purple-600" />
             <span className="text-sm font-medium text-gray-700">Join 50,000+ AI Enthusiasts in Thailand</span>
           </div>
 
@@ -18,7 +18,7 @@ const HeroSection = () => {
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
             Everything You Need to
             <br />
-            <span className="bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 bg-clip-text text-transparent">
               Master AI in Thailand
             </span>
           </h1>
@@ -35,17 +35,17 @@ const HeroSection = () => {
               <Input
                 type="text"
                 placeholder="Search AI tools, tutorials, or topics..."
-                className="pl-12 pr-4 py-6 text-lg rounded-full border-2 border-gray-200 focus:border-orange-400 shadow-lg"
+                className="pl-12 pr-4 py-6 text-lg rounded-full border-2 border-gray-200 focus:border-purple-400 shadow-lg"
               />
             </div>
           </div>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button size="lg" className="bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all">
+            <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all">
               Explore AI Tools
             </Button>
-            <Button size="lg" variant="outline" className="border-2 border-gray-300 hover:border-orange-500 px-8 py-6 text-lg rounded-full hover:bg-orange-50 transition-all">
+            <Button size="lg" variant="outline" className="border-2 border-gray-300 hover:border-purple-500 px-8 py-6 text-lg rounded-full hover:bg-purple-50 transition-all">
               Watch Tutorials
             </Button>
           </div>

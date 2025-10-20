@@ -1,0 +1,152 @@
+import React, { useState } from 'react';
+import { Search, Star, BookmarkPlus, CheckCircle2, TrendingUp, Flame } from 'lucide-react';
+import { Button } from './ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Badge } from './ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { aiTools, categories } from '../mockData';
+
+const AIToolsDirectory = () => {
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const filteredTools = selectedCategory === 'all' 
+    ? aiTools 
+    : aiTools.filter(tool => tool.category === selectedCategory);
+
+  return (
+    <section className="py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center space-x-2 bg-orange-100 px-4 py-2 rounded-full mb-4">
+            <Flame className="w-4 h-4 text-orange-600" />
+            <span className="text-sm font-medium text-orange-700">AI Tools Directory</span>
+          </div>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">Discover the Best AI Tools</h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Explore our curated collection of 500+ AI tools, carefully selected and categorized for the Thai market
+          </p>
+        </div>
+
+        {/* Tabs for Popular / Recently Added */}
+        <Tabs defaultValue="popular" className="mb-8">
+          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
+            <TabsTrigger value="popular" className="flex items-center space-x-2">
+              <TrendingUp className="w-4 h-4" />
+              <span>Popular Tools</span>
+            </TabsTrigger>
+            <TabsTrigger value="recent" className="flex items-center space-x-2">
+              <Star className="w-4 h-4" />
+              <span>Recently Added</span>
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="popular" className="mt-8">
+            {/* Categories */}
+            <div className="mb-8">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Most Popular Categories</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {categories.map((category) => (
+                  <button
+                    key={category.id}
+                    onClick={() => setSelectedCategory(category.name)}
+                    className="p-4 bg-gray-50 hover:bg-orange-50 rounded-lg border border-gray-200 hover:border-orange-300 transition-all text-left group"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-pink-400 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span className="text-white text-xl">🤖</span>
+                      </div>
+                      <span className="text-sm font-medium text-gray-500">{category.count}</span>
+                    </div>
+                    <h4 className="font-medium text-gray-900 group-hover:text-orange-600 transition-colors">{category.name}</h4>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Tools Grid */}
+            <div className="grid md:grid-cols-2 gap-6">
+              {filteredTools.map((tool) => (
+                <Card key={tool.id} className="hover:shadow-lg transition-shadow border-2 hover:border-orange-200 group">
+                  <CardContent className="p-6">
+                    <div className="flex items-start space-x-4">
+                      {/* Tool Icon */}
+                      <div className="flex-shrink-0">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-gray-200 group-hover:border-orange-400 transition-colors">
+                          <img 
+                            src={tool.icon} 
+                            alt={tool.name} 
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Tool Info */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between mb-2">
+                          <div className="flex items-center space-x-2">
+                            <h3 className="text-lg font-bold text-gray-900 group-hover:text-orange-600 transition-colors">
+                              {tool.name}
+                            </h3>
+                            {tool.verified && (
+                              <CheckCircle2 className="w-5 h-5 text-blue-500 flex-shrink-0" />
+                            )}
+                          </div>
+                          <Button variant="ghost" size="sm" className="-mr-2">
+                            <BookmarkPlus className="w-4 h-4" />
+                          </Button>
+                        </div>
+
+                        <p className="text-gray-600 text-sm mb-3">{tool.description}</p>
+
+                        {/* Tags */}
+                        <div className="flex flex-wrap gap-2 mb-3">
+                          {tool.tags.map((tag, index) => (
+                            <Badge key={index} variant="secondary" className="text-xs bg-orange-100 text-orange-700 hover:bg-orange-200">
+                              #{tag}
+                            </Badge>
+                          ))}
+                        </div>
+
+                        {/* Footer */}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-4">
+                            <div className="flex items-center space-x-1">
+                              <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                              <span className="text-sm font-medium text-gray-700">{tool.rating}</span>
+                              <span className="text-sm text-gray-500">({tool.reviews})</span>
+                            </div>
+                          </div>
+                          <a href={tool.link} target="_blank" rel="noopener noreferrer">
+                            <Button size="sm" className="bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white">
+                              Visit Tool
+                            </Button>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Load More Button */}
+            <div className="text-center mt-8">
+              <Button size="lg" variant="outline" className="border-2 border-orange-500 text-orange-600 hover:bg-orange-50">
+                Load More Tools
+              </Button>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="recent" className="mt-8">
+            <div className="text-center py-12">
+              <p className="text-gray-500">Recently added tools will appear here</p>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </section>
+  );
+};
+
+export default AIToolsDirectory;

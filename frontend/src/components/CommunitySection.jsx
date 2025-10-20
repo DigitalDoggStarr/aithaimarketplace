@@ -27,10 +27,10 @@ const CommunitySection = () => {
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           {/* Newsletter Subscription */}
-          <Card className="border-2 border-orange-200 hover:border-orange-300 transition-all">
+          <Card className="border-2 border-purple-200 hover:border-purple-300 transition-all">
             <CardContent className="p-8">
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-pink-400 rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center">
                   <Mail className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -50,7 +50,7 @@ const CommunitySection = () => {
                   required
                   className="flex-1"
                 />
-                <Button type="submit" className="bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white">
+                <Button type="submit" className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white">
                   <Send className="w-4 h-4" />
                 </Button>
               </form>

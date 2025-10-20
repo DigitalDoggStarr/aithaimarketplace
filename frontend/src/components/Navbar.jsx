@@ -22,16 +22,16 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link to="/" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">
+            <Link to="/" className="text-gray-700 hover:text-purple-600 transition-colors font-medium">
               AI Tools
             </Link>
-            <Link to="/tutorials" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">
+            <Link to="/tutorials" className="text-gray-700 hover:text-purple-600 transition-colors font-medium">
               Tutorials
             </Link>
-            <Link to="/resources" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">
+            <Link to="/resources" className="text-gray-700 hover:text-purple-600 transition-colors font-medium">
               Resources
             </Link>
-            <Link to="/digital-marketing" className="text-gray-700 hover:text-orange-600 transition-colors font-medium">
+            <Link to="/digital-marketing" className="text-gray-700 hover:text-purple-600 transition-colors font-medium">
               Make Money
             </Link>
           </div>

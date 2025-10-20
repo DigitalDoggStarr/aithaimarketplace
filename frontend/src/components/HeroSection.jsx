@@ -20,21 +20,21 @@ const HeroSection = () => {
         <div className="text-center">
           {/* Badge */}
           <div className="inline-flex items-center space-x-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg mb-6">
-            <Sparkles className="w-4 h-4 text-purple-600" />
-            <span className="text-sm font-medium text-gray-700">Join 50,000+ AI Enthusiasts in Thailand</span>
+            <Sparkles className="w-4 h-4 text-purple-600 drop-shadow" />
+            <span className="text-sm font-medium text-gray-700 drop-shadow">Join 50,000+ AI Enthusiasts in Thailand</span>
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">
             Everything You Need to
             <br />
-            <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-blue-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-blue-300 bg-clip-text text-transparent drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">
               Master AI in Thailand
             </span>
           </h1>
 
           {/* Subheading */}
-          <p className="text-xl text-white mb-10 max-w-3xl mx-auto drop-shadow-lg">
+          <p className="text-xl text-white mb-10 max-w-3xl mx-auto drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
             Discover the best AI tools, learn through expert tutorials, and connect with Thailand's thriving AI community. Your complete resource for AI integration and digital success.
           </p>
 
@@ -62,11 +62,11 @@ const HeroSection = () => {
 
           {/* Trust Badges */}
           <div className="mt-16 pt-8 border-t border-white/30">
-            <p className="text-sm text-white/80 mb-4 drop-shadow">TRUSTED BY LEADING ORGANIZATIONS</p>
+            <p className="text-sm text-white mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">TRUSTED BY LEADING ORGANIZATIONS</p>
             <div className="flex flex-wrap justify-center items-center gap-8">
-              <span className="text-2xl font-bold text-white drop-shadow-lg">FutureSkill</span>
-              <span className="text-2xl font-bold text-white drop-shadow-lg">AI Thai Gen</span>
-              <span className="text-2xl font-bold text-white drop-shadow-lg">H-AI Academy</span>
+              <span className="text-2xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">FutureSkill</span>
+              <span className="text-2xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">AI Thai Gen</span>
+              <span className="text-2xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">H-AI Academy</span>
             </div>
           </div>
         </div>

@@ -5,14 +5,16 @@ import { Input } from './ui/input';
 
 const HeroSection = () => {
   return (
-    <section className="relative py-20 overflow-hidden bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800">
-      {/* Animated gradient background with patterns */}
+    <section className="relative py-20 overflow-hidden">
+      {/* Image Background */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-600/90 via-purple-700/90 to-indigo-800/90"></div>
-        {/* Decorative circles */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-purple-500/10 to-indigo-500/10 rounded-full blur-3xl"></div>
+        <img 
+          src="https://customer-assets.emergentagent.com/job_thaiaimarket/artifacts/tozrxjik_particle-explosion-7680x4320-10073.jpg"
+          alt="Hero Background"
+          className="w-full h-full object-cover"
+        />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/85 via-purple-800/75 to-indigo-900/85"></div>
       </div>
 
       {/* Content */}

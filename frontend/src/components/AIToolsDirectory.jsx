@@ -1,30 +1,80 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, Star, BookmarkPlus, CheckCircle2, TrendingUp, Flame } from 'lucide-react';
 import { Button } from './ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { aiTools, categories } from '../mockData';
+import { useLanguage } from '../context/LanguageContext';
 
-const AIToolsDirectory = () => {
+const AIToolsDirectory = ({ searchQuery }) => {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [activeTab, setActiveTab] = useState('popular');
+  const [visibleCount, setVisibleCount] = useState(6);
 
-  const filteredTools = selectedCategory === 'all' 
-    ? aiTools 
-    : aiTools.filter(tool => tool.category === selectedCategory);
+  // Reset visible count when filters change
+  useEffect(() => {
+    setVisibleCount(6);
+  }, [selectedCategory, searchQuery, activeTab]);
+
+  // Filter tools based on search query and category
+  const getFilteredTools = () => {
+    let filtered = aiTools;
+
+    // Filter by category
+    if (selectedCategory !== 'all') {
+      filtered = filtered.filter(tool => tool.category === selectedCategory);
+    }
+
+    // Filter by search query
+    if (searchQuery && searchQuery.trim() !== '') {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(tool => 
+        tool.name.toLowerCase().includes(query) ||
+        tool.description.toLowerCase().includes(query) ||
+        tool.tags.some(tag => tag.toLowerCase().includes(query)) ||
+        tool.category.toLowerCase().includes(query)
+      );
+    }
+
+    // Sort by tab selection
+    if (activeTab === 'recent') {
+      // Reverse order for "recently added"
+      filtered = [...filtered].reverse();
+    }
+
+    return filtered;
+  };
+
+  const filteredTools = getFilteredTools();
+  const visibleTools = filteredTools.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredTools.length;
+
+  const handleLoadMore = () => {
+    setVisibleCount(prev => prev + 6);
+  };
+
+  const handleCategoryClick = (categoryName) => {
+    setSelectedCategory(categoryName);
+  };
+
+  const handleResetFilters = () => {
+    setSelectedCategory('all');
+  };
 
   return (
-    <section className="py-16 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-700">
+    <section id="ai-tools-section" className="py-16 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
             <Flame className="w-4 h-4 text-white" />
-            <span className="text-sm font-medium text-white">AI Tools Directory</span>
+            <span className="text-sm font-medium text-white">{t('tools.badge')}</span>
           </div>
-          <h2 className="text-4xl font-bold text-white mb-4">Discover the Best AI Tools</h2>
+          <h2 className="text-4xl font-bold text-white mb-4">{t('tools.title')}</h2>
           <p className="text-lg text-purple-100 max-w-2xl mx-auto">
-            Explore our curated collection of 500+ AI tools, carefully selected and categorized for the Thai market
+            {t('tools.subtitle')}
           </p>
         </div>
 

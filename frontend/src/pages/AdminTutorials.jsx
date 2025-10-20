@@ -169,11 +169,11 @@ const AdminTutorials = () => {
                 </div>
                 <div>
                   <label className="text-sm font-medium">YouTube Video ID</label>
-                  <Input value={formData.videoId} onChange={(e) => setFormData({...formData, videoId: e.target.value})} placeholder="dQw4w9WgXcQ" />
+                  <Input value={formData.video_id} onChange={(e) => setFormData({...formData, video_id: e.target.value})} placeholder="dQw4w9WgXcQ" />
                 </div>
                 <div className="flex items-center space-x-2">
-                  <input type="checkbox" id="isFree" checked={formData.isFree} onChange={(e) => setFormData({...formData, isFree: e.target.checked})} className="w-4 h-4 text-green-600 rounded" />
-                  <label htmlFor="isFree" className="text-sm font-medium">Free Tutorial</label>
+                  <input type="checkbox" id="is_free" checked={formData.is_free} onChange={(e) => setFormData({...formData, is_free: e.target.checked})} className="w-4 h-4 text-green-600 rounded" />
+                  <label htmlFor="is_free" className="text-sm font-medium">Free Tutorial</label>
                 </div>
                 <div className="flex justify-end space-x-3 pt-4">
                   <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>Cancel</Button>

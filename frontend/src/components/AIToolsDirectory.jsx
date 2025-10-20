@@ -132,7 +132,7 @@ const AIToolsDirectory = () => {
 
             {/* Load More Button */}
             <div className="text-center mt-8">
-              <Button size="lg" variant="outline" className="border-2 border-orange-500 text-orange-600 hover:bg-orange-50">
+              <Button size="lg" variant="outline" className="border-2 border-purple-500 text-purple-600 hover:bg-purple-50">
                 Load More Tools
               </Button>
             </div>

@@ -34,15 +34,15 @@ const DigitalMarketing = () => {
           {digitalMarketingTopics.map((topic) => {
             const IconComponent = iconMap[topic.icon];
             return (
-              <Card key={topic.id} className="hover:shadow-xl transition-all group border-2 hover:border-green-300 cursor-pointer">
+              <Card key={topic.id} className="hover:shadow-xl transition-all group border-2 hover:border-purple-300 cursor-pointer">
                 <CardContent className="p-6">
                   {/* Icon */}
-                  <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-teal-400 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     {IconComponent && <IconComponent className="w-7 h-7 text-white" />}
                   </div>
 
                   {/* Content */}
-                  <h3 className="font-bold text-xl text-gray-900 mb-2 group-hover:text-green-600 transition-colors">
+                  <h3 className="font-bold text-xl text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
                     {topic.title}
                   </h3>
                   <p className="text-gray-600 mb-4">{topic.description}</p>
@@ -50,7 +50,7 @@ const DigitalMarketing = () => {
                   {/* Footer */}
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-500">{topic.articles} articles</span>
-                    <Button variant="ghost" size="sm" className="text-green-600 hover:text-green-700 hover:bg-green-50 group-hover:translate-x-1 transition-transform">
+                    <Button variant="ghost" size="sm" className="text-purple-600 hover:text-purple-700 hover:bg-purple-50 group-hover:translate-x-1 transition-transform">
                       Learn More
                       <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>

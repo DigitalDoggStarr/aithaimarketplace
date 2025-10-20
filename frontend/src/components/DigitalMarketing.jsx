@@ -62,17 +62,17 @@ const DigitalMarketing = () => {
         </div>
 
         {/* Featured Content CTA */}
-        <div className="bg-gradient-to-r from-green-500 via-teal-500 to-blue-500 rounded-2xl p-10 text-white relative overflow-hidden">
+        <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 rounded-2xl p-10 text-white relative overflow-hidden">
           <div className="relative z-10 max-w-3xl">
             <h3 className="text-3xl font-bold mb-4">Complete the Loop: Learn. Apply. Earn.</h3>
-            <p className="text-green-50 text-lg mb-6">
+            <p className="text-purple-50 text-lg mb-6">
               Understanding AI tools is just the beginning. Learn HOW to use them for your chosen digital marketing method and start earning an income. We provide the complete picture - from learning about products to implementing them for profit.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-white text-green-600 hover:bg-gray-100 shadow-lg">
+              <Button size="lg" className="bg-white text-purple-600 hover:bg-gray-100 shadow-lg">
                 Start Learning
               </Button>
-              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-green-600">
+              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-purple-600">
                 View All Topics
               </Button>
             </div>

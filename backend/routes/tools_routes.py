@@ -43,10 +43,31 @@ async def get_tool(tool_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
 
 @router.post("", response_model=AITool, status_code=201)
 async def create_tool(tool: AIToolCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
-    """Create a new AI tool (admin only - auth can be added later)"""
+    """Create a new AI tool"""
     new_tool = AITool(**tool.dict())
     await db.ai_tools.insert_one(new_tool.dict())
     return new_tool
+
+@router.put("/{tool_id}", response_model=AITool)
+async def update_tool(tool_id: str, tool: AIToolCreate, db: AsyncIOMotorDatabase = Depends(get_db)):
+    """Update an existing AI tool"""
+    existing_tool = await db.ai_tools.find_one({"id": tool_id})
+    if not existing_tool:
+        raise HTTPException(status_code=404, detail="Tool not found")
+    
+    updated_data = tool.dict()
+    await db.ai_tools.update_one({"id": tool_id}, {"$set": updated_data})
+    
+    updated_tool = await db.ai_tools.find_one({"id": tool_id})
+    return AITool(**updated_tool)
+
+@router.delete("/{tool_id}")
+async def delete_tool(tool_id: str, db: AsyncIOMotorDatabase = Depends(get_db)):
+    """Delete an AI tool"""
+    result = await db.ai_tools.delete_one({"id": tool_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Tool not found")
+    return {"message": "Tool deleted successfully"}
 
 @router.get("/categories/list")
 async def get_categories(db: AsyncIOMotorDatabase = Depends(get_db)):

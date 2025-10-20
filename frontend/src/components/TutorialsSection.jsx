@@ -81,13 +81,13 @@ const TutorialsSection = () => {
         </div>
 
         {/* YouTube Channel CTA */}
-        <div className="bg-gradient-to-r from-teal-500 to-blue-500 rounded-2xl p-8 text-center text-white">
+        <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 rounded-2xl p-8 text-center text-white">
           <div className="max-w-2xl mx-auto">
             <h3 className="text-2xl font-bold mb-3">Subscribe to @AIThaiCoFounder</h3>
-            <p className="text-teal-50 mb-6">
+            <p className="text-purple-50 mb-6">
               Get weekly AI tutorials, tips, and insights delivered directly to your feed. Join our growing community of AI learners in Thailand!
             </p>
-            <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100 shadow-lg">
+            <Button size="lg" className="bg-white text-purple-600 hover:bg-gray-100 shadow-lg">
               <Play className="w-5 h-5 mr-2" />
               Subscribe on YouTube
             </Button>

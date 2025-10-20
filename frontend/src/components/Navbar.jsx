@@ -3,9 +3,11 @@ import { Search, Menu, X, Globe } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { language, toggleLanguage, t } = useLanguage();
 
   return (
     <nav className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
@@ -21,37 +23,41 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link to="/" className="text-gray-700 hover:text-purple-600 transition-colors font-medium">
-              AI Tools
+              {t('nav.aitools')}
             </Link>
             <Link to="/tutorials" className="text-gray-700 hover:text-purple-600 transition-colors font-medium">
-              Tutorials
+              {t('nav.tutorials')}
             </Link>
             <Link to="/resources" className="text-gray-700 hover:text-purple-600 transition-colors font-medium">
-              Resources
+              {t('nav.resources')}
             </Link>
             <Link to="/digital-marketing" className="text-gray-700 hover:text-purple-600 transition-colors font-medium">
-              Make Money
+              {t('nav.makemoney')}
             </Link>
           </div>
 
           {/* Right Side Actions */}
           <div className="hidden md:flex items-center space-x-4">
-            {/* Language Switcher - Non-functional placeholder */}
-            <Button variant="ghost" size="sm" className="space-x-1">
+            {/* Language Switcher - Now functional */}
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="space-x-1"
+              onClick={toggleLanguage}
+            >
               <Globe className="w-4 h-4" />
-              <span>EN</span>
-              <span className="text-xs">🇺🇸</span>
+              <span>{language === 'en' ? 'EN 🇺🇸' : 'TH 🇹🇭'}</span>
             </Button>
             
             <Link to="/login">
               <Button variant="outline" size="sm">
-                Login
+                {t('nav.login')}
               </Button>
             </Link>
             
             <Link to="/signup">
               <Button size="sm" className="bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-white shadow-lg">
-                Join Free
+                {t('nav.joinfree')}
               </Button>
             </Link>
           </div>
@@ -75,30 +81,35 @@ const Navbar = () => {
         <div className="md:hidden border-t border-gray-200 bg-white">
           <div className="px-4 py-3 space-y-3">
             <Link to="/" className="block text-gray-700 hover:text-purple-600 py-2">
-              AI Tools
+              {t('nav.aitools')}
             </Link>
             <Link to="/tutorials" className="block text-gray-700 hover:text-purple-600 py-2">
-              Tutorials
+              {t('nav.tutorials')}
             </Link>
             <Link to="/resources" className="block text-gray-700 hover:text-purple-600 py-2">
-              Resources
+              {t('nav.resources')}
             </Link>
             <Link to="/digital-marketing" className="block text-gray-700 hover:text-purple-600 py-2">
-              Make Money
+              {t('nav.makemoney')}
             </Link>
             <div className="pt-3 border-t border-gray-200 space-y-2">
-              <Button variant="ghost" size="sm" className="w-full justify-start space-x-2">
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                className="w-full justify-start space-x-2"
+                onClick={toggleLanguage}
+              >
                 <Globe className="w-4 h-4" />
-                <span>EN 🇺🇸 / TH 🇹🇭</span>
+                <span>{language === 'en' ? 'EN 🇺🇸 / TH 🇹🇭' : 'TH 🇹🇭 / EN 🇺🇸'}</span>
               </Button>
               <Link to="/login" className="block">
                 <Button variant="outline" size="sm" className="w-full">
-                  Login
+                  {t('nav.login')}
                 </Button>
               </Link>
               <Link to="/signup" className="block">
                 <Button size="sm" className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-white shadow-lg">
-                  Join Free
+                  {t('nav.joinfree')}
                 </Button>
               </Link>
             </div>

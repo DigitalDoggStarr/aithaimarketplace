@@ -203,7 +203,7 @@ const AdminTutorials = () => {
                     <Clock className="w-3 h-3" />
                     <span>{tutorial.duration}</span>
                   </div>
-                  {tutorial.isFree ? (
+                  {tutorial.is_free ? (
                     <div className="absolute top-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded font-medium">FREE</div>
                   ) : (
                     <div className="absolute top-3 left-3 bg-orange-500 text-white text-xs px-2 py-1 rounded font-medium">MEMBER</div>

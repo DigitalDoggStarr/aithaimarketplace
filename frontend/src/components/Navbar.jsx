@@ -52,7 +52,7 @@ const Navbar = () => {
             </Link>
             
             <Link to="/signup">
-              <Button size="sm" className="bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 text-white">
+              <Button size="sm" className="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white">
                 Join Free
               </Button>
             </Link>

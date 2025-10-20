@@ -1,28 +1,51 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import AdminLayout from '../components/AdminLayout';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
 import { Plus, Edit, Trash2, Eye, Clock, Search } from 'lucide-react';
-import { tutorials as initialTutorials } from '../mockData';
+import { tutorialsAPI } from '../services/api';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import { useToast } from '../hooks/use-toast';
 
 const AdminTutorials = () => {
-  const [tutorials, setTutorials] = useState(initialTutorials);
+  const [tutorials, setTutorials] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingTutorial, setEditingTutorial] = useState(null);
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     title: '',
     description: '',
     duration: '',
     views: '',
     thumbnail: '',
-    videoId: '',
-    isFree: true,
+    video_id: '',
+    is_free: true,
     category: ''
   });
+
+  useEffect(() => {
+    loadTutorials();
+  }, []);
+
+  const loadTutorials = async () => {
+    try {
+      setLoading(true);
+      const data = await tutorialsAPI.getAll();
+      setTutorials(data);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to load tutorials",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const filteredTutorials = tutorials.filter(tutorial =>
     tutorial.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -31,7 +54,7 @@ const AdminTutorials = () => {
 
   const handleAdd = () => {
     setEditingTutorial(null);
-    setFormData({ title: '', description: '', duration: '', views: '', thumbnail: '', videoId: '', isFree: true, category: '' });
+    setFormData({ title: '', description: '', duration: '', views: '', thumbnail: '', video_id: '', is_free: true, category: '' });
     setIsDialogOpen(true);
   };
 
@@ -41,22 +64,62 @@ const AdminTutorials = () => {
     setIsDialogOpen(true);
   };
 
-  const handleDelete = (tutorialId) => {
-    if (window.confirm('Are you sure you want to delete this tutorial?')) {
-      setTutorials(tutorials.filter(t => t.id !== tutorialId));
+  const handleDelete = async (tutorialId) => {
+    if (!window.confirm('Are you sure you want to delete this tutorial?')) return;
+    
+    try {
+      await tutorialsAPI.delete(tutorialId);
+      toast({
+        title: "Success",
+        description: "Tutorial deleted successfully"
+      });
+      loadTutorials();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to delete tutorial",
+        variant: "destructive"
+      });
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (editingTutorial) {
-      setTutorials(tutorials.map(t => t.id === editingTutorial.id ? { ...editingTutorial, ...formData } : t));
-    } else {
-      const newTutorial = { id: String(tutorials.length + 1), ...formData };
-      setTutorials([...tutorials, newTutorial]);
+    
+    try {
+      if (editingTutorial) {
+        await tutorialsAPI.update(editingTutorial.id, formData);
+        toast({
+          title: "Success",
+          description: "Tutorial updated successfully"
+        });
+      } else {
+        await tutorialsAPI.create(formData);
+        toast({
+          title: "Success",
+          description: "Tutorial created successfully"
+        });
+      }
+      setIsDialogOpen(false);
+      loadTutorials();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: `Failed to ${editingTutorial ? 'update' : 'create'} tutorial`,
+        variant: "destructive"
+      });
     }
-    setIsDialogOpen(false);
   };
+
+  if (loading) {
+    return (
+      <AdminLayout>
+        <div className="flex items-center justify-center h-64">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
+        </div>
+      </AdminLayout>
+    );
+  }
 
   return (
     <AdminLayout>

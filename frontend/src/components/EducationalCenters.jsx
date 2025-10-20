@@ -6,16 +6,16 @@ import { educationalCenters } from '../mockData';
 
 const EducationalCenters = () => {
   return (
-    <section className="py-16 bg-white">
+    <section className="py-16 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center space-x-2 bg-blue-100 px-4 py-2 rounded-full mb-4">
-            <GraduationCap className="w-4 h-4 text-blue-600" />
-            <span className="text-sm font-medium text-blue-700">Partner Education Centers</span>
+          <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+            <GraduationCap className="w-4 h-4 text-white" />
+            <span className="text-sm font-medium text-white">Partner Education Centers</span>
           </div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Learn from Thailand's Top AI Training Centers</h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <h2 className="text-4xl font-bold text-white mb-4">Learn from Thailand's Top AI Training Centers</h2>
+          <p className="text-lg text-purple-100 max-w-2xl mx-auto">
             Connect with established education centers offering comprehensive AI courses, certifications, and hands-on training programs
           </p>
         </div>

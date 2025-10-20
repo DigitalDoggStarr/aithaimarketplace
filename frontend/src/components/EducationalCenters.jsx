@@ -73,13 +73,13 @@ const EducationalCenters = () => {
         </div>
 
         {/* Partnership CTA */}
-        <div className="mt-12 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border-2 border-blue-100">
+        <div className="mt-12 bg-white/10 backdrop-blur-sm rounded-2xl p-8 border-2 border-white/20">
           <div className="text-center max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold text-gray-900 mb-3">Are you an AI Education Center?</h3>
-            <p className="text-gray-600 mb-6">
+            <h3 className="text-2xl font-bold text-white mb-3">Are you an AI Education Center?</h3>
+            <p className="text-purple-100 mb-6">
               Partner with AiThaiMarketPlace.xyz to reach thousands of AI learners across Thailand. Let's grow the AI community together!
             </p>
-            <Button size="lg" className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white">
+            <Button size="lg" className="bg-white text-purple-600 hover:bg-gray-100">
               Become a Partner
             </Button>
           </div>
